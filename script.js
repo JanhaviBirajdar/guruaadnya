@@ -298,7 +298,6 @@
 
   /* ---------- Share Button ---------- */
   const shareBtn = document.getElementById('shareBtn');
-  const shareLabel = document.getElementById('shareLabel');
 
   if (shareBtn) {
     shareBtn.addEventListener('click', async () => {
@@ -315,11 +314,7 @@
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(window.location.href);
-          if (shareLabel) shareLabel.textContent = 'Link Copied';
           showToast('Page link copied — thank you for sharing the hope.');
-          setTimeout(() => {
-            if (shareLabel) shareLabel.textContent = 'Share This Cause';
-          }, 2600);
           return;
         }
       } catch (err) {
@@ -334,7 +329,6 @@
   const notifyForm = document.getElementById('notifyForm');
   const notifySuccess = document.getElementById('notifySuccess');
   const emailInput = document.getElementById('supporterEmail');
-  const nameInput = document.getElementById('supporterName');
   const emailError = document.getElementById('emailError');
   const successMessage = document.getElementById('successMessage');
   const resetNotifyBtn = document.getElementById('resetNotifyBtn');
@@ -342,12 +336,7 @@
 
   const showSavedState = (record) => {
     if (!notifyForm || !notifySuccess || !record) return;
-    const greeting = record.name ? `Thank you, ${record.name}. ` : '';
-    const interests =
-      record.interests && record.interests.length
-        ? ` We noted your interest in: ${record.interests.join(', ')}.`
-        : '';
-    successMessage.textContent = `${greeting}Your reminder for ${record.email} is saved privately in this browser preview.${interests} Our full website opens on 23 December 2026.`;
+    successMessage.textContent = `Reminder saved for ${record.email} (browser preview) — see you on 23 December 2026.`;
     notifyForm.hidden = true;
     notifySuccess.hidden = false;
   };
@@ -365,7 +354,6 @@
     notifyForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const email = emailInput.value.trim();
-      const name = nameInput.value.trim();
       const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 
       if (!validEmail) {
@@ -375,11 +363,7 @@
       }
 
       emailError.textContent = '';
-      const interests = Array.from(notifyForm.querySelectorAll('input[name="interest"]:checked')).map(
-        (input) => input.value
-      );
-
-      const record = { name, email, interests, savedAt: new Date().toISOString() };
+      const record = { email, savedAt: new Date().toISOString() };
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
       } catch {
