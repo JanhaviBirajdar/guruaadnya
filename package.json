@@ -1,0 +1,10 @@
+{
+  "name": "guru-aadnya-coming-soon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Coming Soon website for Guru Aadnya - Door Open for Goodwork (Dog Rescue & Welfare NGO)",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
