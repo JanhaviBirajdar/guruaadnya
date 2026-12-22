@@ -11,7 +11,7 @@
   <meta property="og:title" content="Guru Aadnya — Door Open for Goodwork | Coming Soon" />
   <meta
     property="og:description"
-    content="Every Paw Deserves a Loving Home. Dedicated to rescuing, feeding, healing, and rehoming India's street and abandoned dogs. Launching 23 December 2026."
+    content="Every Paw Deserves a Loving Home. Dedicated to dog rescue and animal welfare. Launching 23 December 2026."
   />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/logo.png" />
@@ -28,71 +28,54 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="page-shell">
+    <!-- Background Photograph & Ambient Effects -->
+    <div class="hero-media" aria-hidden="true">
+      <img
+        src="assets/real-hero.jpg"
+        alt="A rescued black-and-tan Indian indie dog looking calmly toward the camera beside two sleeping companions at Guru Aadnya"
+        class="hero-img"
+      />
+      <div class="hero-vignette"></div>
+      <div class="hero-ambient-glow"></div>
+    </div>
 
-  <!-- Minimal Navigation -->
-  <header class="site-header" id="siteHeader">
-    <div class="container nav-inner">
-      <a href="#top" class="brand-lockup" aria-label="Guru Aadnya — Home">
-        <span class="brand-mark">
+    <canvas class="golden-particles" data-density="40" aria-hidden="true"></canvas>
+
+    <!-- Minimal Header -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="./" class="brand-lockup" aria-label="Guru Aadnya — Home">
           <img
             src="assets/logo.png"
             alt="Guru Aadnya logo"
             class="logo-circle logo-nav"
-            width="40"
-            height="40"
+            width="42"
+            height="42"
           />
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">GURU AADNYA</span>
-          <span class="brand-sub">Door Open for Goodwork</span>
-        </span>
-      </a>
+          <span class="brand-text">
+            <span class="brand-name">GURU AADNYA</span>
+            <span class="brand-sub">Door Open for Goodwork</span>
+          </span>
+        </a>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#mission">Our Mission</a>
-        <a href="#voices">Their Voice</a>
-        <a href="#notify" class="nav-cta">Notify Me</a>
-      </nav>
-
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="mobileDrawer"
-      >
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-
-    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-      <nav class="mobile-nav" aria-label="Mobile navigation">
-        <a href="#mission">Our Mission</a>
-        <a href="#voices">Their Voice</a>
-        <a href="#notify" class="btn btn-gold">Notify Me</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- PAGE 1: FULL-VIEWPORT HERO -->
-    <section class="hero" aria-label="Hero — Guru Aadnya Coming Soon">
-      <div class="hero-media" aria-hidden="true">
-        <img
-          src="assets/hero-dog.jpg"
-          alt="A rescued Indian indie dog looking calmly and hopefully toward the camera in warm golden-hour light"
-          class="hero-img"
-        />
-        <div class="hero-vignette"></div>
-        <div class="hero-ambient-glow"></div>
+        <button type="button" class="btn-share" id="shareBtn" aria-label="Share this website">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
+            <path
+              d="M14.5 6.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM5.5 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM14.5 18.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM7.7 11.2l4.6 2.6M12.3 5.2 7.7 7.8"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>Share</span>
+        </button>
       </div>
+    </header>
 
-      <canvas class="golden-particles" data-density="38" aria-hidden="true"></canvas>
-
-      <div class="container hero-content">
+    <!-- Main Single-Screen Content -->
+    <main class="hero-main">
+      <div class="container">
         <div class="hero-copy">
           <div class="hero-invocation hero-stagger" style="--delay: 0.08s">
             <span class="hairline" aria-hidden="true"></span>
@@ -105,8 +88,8 @@
               src="assets/logo.png"
               alt="Guru Aadnya official circular emblem"
               class="logo-circle logo-hero"
-              width="78"
-              height="78"
+              width="82"
+              height="82"
             />
             <div>
               <h1 class="hero-title">GURU AADNYA</h1>
@@ -136,301 +119,51 @@
             </p>
           </div>
 
-          <div class="hero-bottom-row hero-stagger" style="--delay: 0.7s">
-            <div class="countdown" id="countdown" aria-label="Countdown to launch on 23 December 2026">
-              <div class="count-cell">
-                <span class="count-value" id="cdDays">00</span>
-                <span class="count-label">Days</span>
-              </div>
-              <span class="count-colon" aria-hidden="true">:</span>
-              <div class="count-cell">
-                <span class="count-value" id="cdHours">00</span>
-                <span class="count-label">Hours</span>
-              </div>
-              <span class="count-colon" aria-hidden="true">:</span>
-              <div class="count-cell">
-                <span class="count-value" id="cdMinutes">00</span>
-                <span class="count-label">Minutes</span>
-              </div>
-              <span class="count-colon" aria-hidden="true">:</span>
-              <div class="count-cell">
-                <span class="count-value" id="cdSeconds">00</span>
-                <span class="count-label">Seconds</span>
-              </div>
+          <div class="countdown hero-stagger" id="countdown" style="--delay: 0.7s" aria-label="Countdown to launch on 23 December 2026">
+            <div class="count-cell">
+              <span class="count-value" id="cdDays">00</span>
+              <span class="count-label">Days</span>
             </div>
-
-            <div class="hero-actions">
-              <a href="#mission" class="btn btn-gold">
-                <span>Our Mission</span>
-                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
-                  <path d="M10 4v12m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
-              <a href="#notify" class="btn btn-ghost">Notify Me</a>
+            <span class="count-colon" aria-hidden="true">:</span>
+            <div class="count-cell">
+              <span class="count-value" id="cdHours">00</span>
+              <span class="count-label">Hours</span>
+            </div>
+            <span class="count-colon" aria-hidden="true">:</span>
+            <div class="count-cell">
+              <span class="count-value" id="cdMinutes">00</span>
+              <span class="count-label">Minutes</span>
+            </div>
+            <span class="count-colon" aria-hidden="true">:</span>
+            <div class="count-cell">
+              <span class="count-value" id="cdSeconds">00</span>
+              <span class="count-label">Seconds</span>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- PAGE 2A: COMPACT 4-PILLAR MISSION GRID -->
-    <section class="mission-section" id="mission">
-      <div class="container">
-        <div class="section-header reveal-text">
-          <span class="eyebrow">Our Mission · Dog Rescue &amp; Welfare</span>
-          <h2 class="section-title">Four Acts of Everyday Kindness</h2>
-        </div>
-
-        <div class="mission-grid">
-          <article class="mission-card reveal-text" data-glow>
-            <div class="mission-media reveal-image">
-              <img
-                src="assets/mission-rescue.jpg"
-                alt="A compassionate volunteer cradling a rescued Indian indie dog wrapped in a warm blanket"
-                loading="lazy"
-              />
-            </div>
-            <div class="mission-body">
-              <span class="mission-index">01</span>
-              <h3 class="mission-title">RESCUE</h3>
-              <p class="mission-summary">Saving abandoned, injured and helpless dogs.</p>
-            </div>
-          </article>
-
-          <article class="mission-card reveal-text" data-glow>
-            <div class="mission-media reveal-image">
-              <img
-                src="assets/mission-feed.jpg"
-                alt="A kind volunteer placing a clean bowl of fresh food before calm Indian indie street dogs"
-                loading="lazy"
-              />
-            </div>
-            <div class="mission-body">
-              <span class="mission-index">02</span>
-              <h3 class="mission-title">FEED</h3>
-              <p class="mission-summary">Feeding hungry street dogs.</p>
-            </div>
-          </article>
-
-          <article class="mission-card reveal-text" data-glow>
-            <div class="mission-media reveal-image">
-              <img
-                src="assets/mission-heal.jpg"
-                alt="A gentle caregiver examining a calm rescued Indian indie dog with a clean bandage on its paw"
-                loading="lazy"
-              />
-            </div>
-            <div class="mission-body">
-              <span class="mission-index">03</span>
-              <h3 class="mission-title">HEAL</h3>
-              <p class="mission-summary">Providing medical treatment and rehabilitation.</p>
-            </div>
-          </article>
-
-          <article class="mission-card reveal-text" data-glow>
-            <div class="mission-media reveal-image">
-              <img
-                src="assets/mission-rehome.jpg"
-                alt="A joyful Indian couple embracing their newly adopted Indian indie dog on a sunlit veranda"
-                loading="lazy"
-              />
-            </div>
-            <div class="mission-body">
-              <span class="mission-index">04</span>
-              <h3 class="mission-title">REHOME</h3>
-              <p class="mission-summary">Helping rescued dogs find loving forever families.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 2B: EMOTIONAL QUOTE + PHOTO STRIP + LAUNCH NOTIFY -->
-    <section class="emotional-section" id="voices">
-      <canvas class="golden-particles" data-density="24" aria-hidden="true"></canvas>
-      <div class="emotional-glow" aria-hidden="true"></div>
-
-      <div class="container">
-        <div class="emotional-header reveal-text">
-          <h2 class="emotional-quote">
+          <p class="hero-voice hero-stagger" style="--delay: 0.84s">
             “They Cannot Ask for Help, But We Can Be Their Voice.”
-          </h2>
-          <div class="gold-ornament ornament-light" aria-hidden="true">
-            <span></span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-              <ellipse cx="12" cy="15.2" rx="4.2" ry="3.4" />
-              <circle cx="6.8" cy="10.4" r="1.8" />
-              <circle cx="10.1" cy="7.4" r="1.8" />
-              <circle cx="13.9" cy="7.4" r="1.8" />
-              <circle cx="17.2" cy="10.4" r="1.8" />
-            </svg>
-            <span></span>
-          </div>
-        </div>
-
-        <div class="gallery-strip" role="list">
-          <figure class="gallery-card reveal-image" role="listitem">
-            <button
-              class="gallery-trigger"
-              type="button"
-              data-src="assets/gallery-bond.jpg"
-              data-caption="The moment fear slowly gives way to quiet trust."
-              data-tag="Trust &amp; Tenderness"
-              aria-label="Open photograph: Trust and tenderness"
-            >
-              <img
-                src="assets/gallery-bond.jpg"
-                alt="Close-up of a gentle human hand softly comforting a trusting rescued Indian indie dog"
-                loading="lazy"
-              />
-              <span class="gallery-caption">
-                <span class="caption-tag">Trust</span>
-                <span class="caption-text">A gentle hand brings quiet hope.</span>
-              </span>
-            </button>
-          </figure>
-
-          <figure class="gallery-card reveal-image" role="listitem">
-            <button
-              class="gallery-trigger"
-              type="button"
-              data-src="assets/gallery-pups.jpg"
-              data-caption="Two rescued indie puppies sleeping safely in morning warmth."
-              data-tag="Safe Beginnings"
-              aria-label="Open photograph: Safe beginnings"
-            >
-              <img
-                src="assets/gallery-pups.jpg"
-                alt="Two rescued Indian indie puppies curled peacefully asleep in a bamboo basket"
-                loading="lazy"
-              />
-              <span class="gallery-caption">
-                <span class="caption-tag">Safety</span>
-                <span class="caption-text">Peaceful rest in caring hands.</span>
-              </span>
-            </button>
-          </figure>
-
-          <figure class="gallery-card reveal-image" role="listitem">
-            <button
-              class="gallery-trigger"
-              type="button"
-              data-src="assets/gallery-walk.jpg"
-              data-caption="Walking joyfully side by side into a brighter tomorrow."
-              data-tag="Second Chances"
-              aria-label="Open photograph: Second chances"
-            >
-              <img
-                src="assets/gallery-walk.jpg"
-                alt="A healthy rescued Indian indie dog walking happily beside a smiling volunteer"
-                loading="lazy"
-              />
-              <span class="gallery-caption">
-                <span class="caption-tag">Hope</span>
-                <span class="caption-text">Second chances into forever homes.</span>
-              </span>
-            </button>
-          </figure>
-        </div>
-
-        <!-- Compact Inline Notify Bar -->
-        <div class="notify-bar reveal-text" id="notify">
-          <div class="notify-bar-copy">
-            <span class="eyebrow eyebrow-gold">Opening 23 December 2026</span>
-            <h3>Be the first to step through the door.</h3>
-          </div>
-
-          <form class="notify-form" id="notifyForm" novalidate>
-            <div class="notify-input-row">
-              <label for="supporterEmail" class="sr-only">Email Address</label>
-              <input
-                id="supporterEmail"
-                name="email"
-                type="email"
-                placeholder="Enter your email for launch alert"
-                autocomplete="email"
-                required
-              />
-              <button type="submit" class="btn btn-gold">Notify Me</button>
-              <button type="button" class="btn-share-icon" id="shareBtn" aria-label="Share this website" title="Share this website">
-                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-                  <path
-                    d="M14.5 6.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM5.5 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM14.5 18.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM7.7 11.2l4.6 2.6M12.3 5.2 7.7 7.8"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </button>
-            </div>
-            <span class="field-error" id="emailError" role="alert"></span>
-          </form>
-
-          <div class="notify-success" id="notifySuccess" hidden>
-            <p id="successMessage">Thank you — saved privately in this browser preview.</p>
-            <button type="button" class="link-reset" id="resetNotifyBtn">Update email</button>
-          </div>
+          </p>
         </div>
       </div>
-    </section>
-  </main>
+    </main>
 
-  <!-- COMPACT FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand-line">
-        <img
-          src="assets/logo.png"
-          alt="Guru Aadnya official emblem"
-          class="logo-circle logo-footer"
-          width="66"
-          height="66"
-          loading="lazy"
-        />
-        <div class="footer-brand-text">
-          <h2 class="footer-brand">GURU AADNYA</h2>
-          <p class="footer-subtitle">Door Open for Goodwork.</p>
-        </div>
+    <!-- Single-Bar Grounded Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand-line">
+          <strong>GURU AADNYA</strong>
+          <span class="footer-sep" aria-hidden="true">—</span>
+          <span>Door Open for Goodwork.</span>
+        </p>
+
+        <p class="footer-tagline">“Together, Let’s Make Every Tail Wag.”</p>
+
+        <p class="footer-meta">
+          <span>© 2026 Guru Aadnya</span>
+        </p>
       </div>
-
-      <p class="footer-tagline">“Together, Let’s Make Every Tail Wag.”</p>
-
-      <div class="footer-bottom">
-        <span>Dog Rescue &amp; Animal Welfare NGO</span>
-        <span class="footer-dot" aria-hidden="true">•</span>
-        <span>Launching 23 Dec 2026 (Guru Dattatreya Jayanti)</span>
-        <span class="footer-dot" aria-hidden="true">•</span>
-        <span class="footer-devanagari" lang="mr">॥ श्री गुरुदेव दत्त ॥</span>
-        <span class="footer-dot" aria-hidden="true">•</span>
-        <span>© 2026 Guru Aadnya</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- LIGHTBOX MODAL -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo viewer">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
-        <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-      </svg>
-    </button>
-    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous photo">
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
-        <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
-    <figure class="lightbox-figure">
-      <img id="lightboxImg" src="" alt="" />
-      <figcaption>
-        <span class="caption-tag" id="lightboxTag"></span>
-        <p id="lightboxCaption"></p>
-      </figcaption>
-    </figure>
-    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next photo">
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
-        <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
+    </footer>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
