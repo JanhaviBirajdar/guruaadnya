@@ -14,6 +14,7 @@
     content="Every Paw Deserves a Loving Home. Dedicated to rescuing, feeding, healing, and rehoming India's street and abandoned dogs. Launching 23 December 2026."
   />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/logo.png" />
   <meta name="theme-color" content="#3F1115" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,11 +23,8 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Serif+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233F1115'/%3E%3Cpath d='M18 52V28c0-9 6.3-16 14-16s14 7 14 16v24' fill='none' stroke='%23DFBF7A' stroke-width='2.6' stroke-linecap='round'/%3E%3Cline x1='13' y1='52' x2='51' y2='52' stroke='%23DFBF7A' stroke-width='2.4' stroke-linecap='round'/%3E%3Cellipse cx='32' cy='41' rx='5.2' ry='4.3' fill='%23DFBF7A'/%3E%3Ccircle cx='24.5' cy='34.5' r='2.3' fill='%23DFBF7A'/%3E%3Ccircle cx='29.2' cy='30.4' r='2.3' fill='%23DFBF7A'/%3E%3Ccircle cx='34.8' cy='30.4' r='2.3' fill='%23DFBF7A'/%3E%3Ccircle cx='39.5' cy='34.5' r='2.3' fill='%23DFBF7A'/%3E%3C/svg%3E"
-  />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -37,28 +35,14 @@
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
       <a href="#top" class="brand-lockup" aria-label="Guru Aadnya — Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 48 48" width="38" height="38" fill="none">
-            <path
-              d="M11 41V22C11 13.7 16.8 7 24 7C31.2 7 37 13.7 37 22V41"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
-            <path
-              d="M15 41V22.5C15 16.1 19 11 24 11C29 11 33 16.1 33 22.5V41"
-              stroke="currentColor"
-              stroke-width="0.9"
-              stroke-opacity="0.55"
-              stroke-linecap="round"
-            />
-            <line x1="7" y1="41" x2="41" y2="41" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            <ellipse cx="24" cy="31.8" rx="4" ry="3.3" fill="currentColor" />
-            <circle cx="18.4" cy="26.8" r="1.75" fill="currentColor" />
-            <circle cx="21.9" cy="23.6" r="1.75" fill="currentColor" />
-            <circle cx="26.1" cy="23.6" r="1.75" fill="currentColor" />
-            <circle cx="29.6" cy="26.8" r="1.75" fill="currentColor" />
-          </svg>
+        <span class="brand-mark">
+          <img
+            src="assets/logo.png"
+            alt="Guru Aadnya logo"
+            class="logo-circle logo-nav"
+            width="42"
+            height="42"
+          />
         </span>
         <span class="brand-text">
           <span class="brand-name">GURU AADNYA</span>
@@ -121,13 +105,22 @@
             <span class="hairline" aria-hidden="true"></span>
           </div>
 
-          <!-- Brand Display Title -->
-          <h1 class="hero-title hero-stagger" style="--delay: 0.22s">
-            GURU AADNYA
-          </h1>
-          <p class="hero-tagline hero-stagger" style="--delay: 0.34s">
-            DOOR OPEN FOR GOODWORK
-          </p>
+          <!-- Brand Display Title with Official Emblem -->
+          <div class="hero-brand-row hero-stagger" style="--delay: 0.22s">
+            <div class="hero-logo-wrap">
+              <img
+                src="assets/logo.png"
+                alt="Guru Aadnya official circular emblem"
+                class="logo-circle logo-hero"
+                width="82"
+                height="82"
+              />
+            </div>
+            <div class="hero-brand-titles">
+              <h1 class="hero-title">GURU AADNYA</h1>
+              <p class="hero-tagline">DOOR OPEN FOR GOODWORK</p>
+            </div>
+          </div>
 
           <!-- Emotional Promise -->
           <p class="hero-quote hero-stagger" style="--delay: 0.48s">
@@ -535,6 +528,16 @@
 
           <div class="launch-card-inner">
             <div class="launch-info">
+              <div class="launch-seal">
+                <img
+                  src="assets/logo.png"
+                  alt="Guru Aadnya official emblem"
+                  class="logo-circle logo-seal"
+                  width="68"
+                  height="68"
+                  loading="lazy"
+                />
+              </div>
               <span class="eyebrow">Opening Soon</span>
               <h2 class="launch-heading">
                 A New Chapter Opens on<br />
@@ -649,28 +652,15 @@
   <footer class="site-footer">
     <div class="footer-glow" aria-hidden="true"></div>
     <div class="container footer-inner">
-      <div class="footer-emblem" aria-hidden="true">
-        <svg viewBox="0 0 48 48" width="46" height="46" fill="none">
-          <path
-            d="M11 41V22C11 13.7 16.8 7 24 7C31.2 7 37 13.7 37 22V41"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-          />
-          <path
-            d="M15 41V22.5C15 16.1 19 11 24 11C29 11 33 16.1 33 22.5V41"
-            stroke="currentColor"
-            stroke-width="0.9"
-            stroke-opacity="0.55"
-            stroke-linecap="round"
-          />
-          <line x1="7" y1="41" x2="41" y2="41" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-          <ellipse cx="24" cy="31.8" rx="4" ry="3.3" fill="currentColor" />
-          <circle cx="18.4" cy="26.8" r="1.75" fill="currentColor" />
-          <circle cx="21.9" cy="23.6" r="1.75" fill="currentColor" />
-          <circle cx="26.1" cy="23.6" r="1.75" fill="currentColor" />
-          <circle cx="29.6" cy="26.8" r="1.75" fill="currentColor" />
-        </svg>
+      <div class="footer-emblem">
+        <img
+          src="assets/logo.png"
+          alt="Guru Aadnya official emblem"
+          class="logo-circle logo-footer"
+          width="96"
+          height="96"
+          loading="lazy"
+        />
       </div>
 
       <h2 class="footer-brand">GURU AADNYA</h2>

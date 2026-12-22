@@ -159,8 +159,70 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 0 10px rgba(223, 191, 122, 0.22));
   transition: transform 0.35s var(--ease-editorial);
+}
+
+/* Official Logo Styling */
+.logo-circle {
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(223, 191, 122, 0.72);
+  box-shadow: 0 0 0 3px rgba(223, 191, 122, 0.14), 0 8px 24px rgba(15, 6, 5, 0.35);
+  transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s ease;
+}
+
+.logo-nav {
+  width: 42px;
+  height: 42px;
+}
+
+.brand-lockup:hover .logo-nav {
+  box-shadow: 0 0 0 3px rgba(223, 191, 122, 0.3), 0 0 20px rgba(223, 191, 122, 0.4);
+}
+
+.hero-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.hero-logo-wrap {
+  flex-shrink: 0;
+}
+
+.logo-hero {
+  width: clamp(68px, 7vw, 84px);
+  height: clamp(68px, 7vw, 84px);
+  border-width: 2px;
+  box-shadow: 0 0 0 5px rgba(223, 191, 122, 0.16),
+    0 0 34px rgba(235, 130, 35, 0.25),
+    0 14px 36px rgba(10, 4, 3, 0.5);
+}
+
+.hero-brand-titles {
+  min-width: 0;
+}
+
+.launch-seal {
+  margin-bottom: 1.15rem;
+}
+
+.logo-seal {
+  width: 68px;
+  height: 68px;
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 5px rgba(197, 155, 79, 0.16), 0 12px 28px rgba(63, 17, 21, 0.18);
+}
+
+.logo-footer {
+  width: 96px;
+  height: 96px;
+  border-width: 2px;
+  border-color: rgba(223, 191, 122, 0.78);
+  box-shadow: 0 0 0 7px rgba(223, 191, 122, 0.12),
+    0 0 42px rgba(235, 145, 45, 0.24),
+    0 18px 42px rgba(0, 0, 0, 0.45);
 }
 
 .brand-lockup:hover .brand-mark {
@@ -518,7 +580,7 @@ input {
 }
 
 .hero-copy {
-  max-width: 640px;
+  max-width: 720px;
 }
 
 /* Staggered Load Animation */
@@ -560,10 +622,10 @@ input {
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(3.15rem, 7.2vw, 5.8rem);
+  font-size: clamp(2.65rem, 5.5vw, 4.75rem);
   font-weight: 600;
   line-height: 0.94;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   color: var(--cream-50);
   text-shadow: 0 12px 38px rgba(10, 4, 3, 0.52);
 }
@@ -1851,6 +1913,17 @@ input {
   .brand-sub {
     font-size: 0.58rem;
     letter-spacing: 0.14em;
+  }
+
+  .hero-brand-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .logo-hero {
+    width: 66px;
+    height: 66px;
   }
 
   .hero-title {
