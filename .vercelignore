@@ -1,5 +1,0 @@
-# Local dev-only files (Vercel serves the static site directly)
-server.js
-package.json
-.gitignore
-images/

@@ -1,10 +1,18 @@
 {
-  "name": "guru-aadnya-coming-soon",
+  "name": "guru-aadnya-trust",
   "version": "1.0.0",
   "private": true,
-  "description": "Coming Soon website for Guru Aadnya - Door Open for Goodwork (Dog Rescue & Welfare NGO)",
+  "description": "Guru Aadnya Charitable Trust (DOG'G & HumBha) — MERN Stack Web Application",
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js"
+    "dev": "concurrently -n API,WEB -c green,yellow \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "server": "npm --prefix server run dev",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "seed": "npm --prefix server run seed",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
   }
 }
