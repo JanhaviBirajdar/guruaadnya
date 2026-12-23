@@ -81,4 +81,5 @@ const trustProfileSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-export const TrustProfile = mongoose.model('TrustProfile', trustProfileSchema);
+export const TrustProfile =
+  mongoose.models.TrustProfile || mongoose.model('TrustProfile', trustProfileSchema);

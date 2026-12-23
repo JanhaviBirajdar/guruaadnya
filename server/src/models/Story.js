@@ -13,4 +13,4 @@ const storySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-export const Story = mongoose.model('Story', storySchema);
+export const Story = mongoose.models.Story || mongoose.model('Story', storySchema);

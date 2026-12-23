@@ -1,0 +1,10 @@
+# Local development & non-deployment files
+.env
+.env.*
+!.env.example
+docker-compose.yml
+guru.html
+server/src/data/dev-store.json
+client/node_modules
+server/node_modules
+node_modules

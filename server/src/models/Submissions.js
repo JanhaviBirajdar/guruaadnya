@@ -65,8 +65,13 @@ const donationPledgeSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-export const Volunteer = mongoose.model('Volunteer', volunteerSchema);
-export const AnimalReport = mongoose.model('AnimalReport', animalReportSchema);
-export const AdoptionEnquiry = mongoose.model('AdoptionEnquiry', adoptionEnquirySchema);
-export const ContactMessage = mongoose.model('ContactMessage', contactMessageSchema);
-export const DonationPledge = mongoose.model('DonationPledge', donationPledgeSchema);
+export const Volunteer =
+  mongoose.models.Volunteer || mongoose.model('Volunteer', volunteerSchema);
+export const AnimalReport =
+  mongoose.models.AnimalReport || mongoose.model('AnimalReport', animalReportSchema);
+export const AdoptionEnquiry =
+  mongoose.models.AdoptionEnquiry || mongoose.model('AdoptionEnquiry', adoptionEnquirySchema);
+export const ContactMessage =
+  mongoose.models.ContactMessage || mongoose.model('ContactMessage', contactMessageSchema);
+export const DonationPledge =
+  mongoose.models.DonationPledge || mongoose.model('DonationPledge', donationPledgeSchema);

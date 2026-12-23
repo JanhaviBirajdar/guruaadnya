@@ -1,26 +1,51 @@
 import mongoose from 'mongoose';
 
 let mongoConnected = false;
+let connectPromise = null;
 
 /**
- * Connects to MongoDB via Mongoose when available.
- * Falls back gracefully in local development if no MongoDB instance is running.
+ * Connects to MongoDB via Mongoose when available (cached for serverless reuse).
+ * Falls back gracefully when MongoDB is unavailable or unconfigured on Vercel.
  */
 export async function connectDatabase() {
-  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/guru_aadnya';
-  try {
-    await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 2500,
-    });
+  if (mongoose.connection.readyState === 1) {
     mongoConnected = true;
-    console.log(`[db] Connected to MongoDB: ${uri}`);
-  } catch (err) {
-    mongoConnected = false;
-    console.warn(
-      `[db] MongoDB unavailable (${err.message}). Running with local JSON persistence fallback.`
-    );
+    return true;
   }
-  return mongoConnected;
+
+  const configuredUri = process.env.MONGODB_URI?.trim();
+  const isServerless = Boolean(process.env.VERCEL);
+
+  // On Vercel, skip attempting localhost MongoDB when MONGODB_URI is not set.
+  if (isServerless && !configuredUri) {
+    mongoConnected = false;
+    return false;
+  }
+
+  if (connectPromise) {
+    return connectPromise;
+  }
+
+  const uri = configuredUri || 'mongodb://127.0.0.1:27017/guru_aadnya';
+  connectPromise = mongoose
+    .connect(uri, {
+      serverSelectionTimeoutMS: isServerless ? 4000 : 2500,
+    })
+    .then(() => {
+      mongoConnected = true;
+      console.log('[db] Connected to MongoDB');
+      return true;
+    })
+    .catch((err) => {
+      mongoConnected = false;
+      connectPromise = null;
+      console.warn(
+        `[db] MongoDB unavailable (${err.message}). Running with fallback store.`
+      );
+      return false;
+    });
+
+  return connectPromise;
 }
 
 export function isMongoReady() {

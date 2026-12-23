@@ -11,13 +11,23 @@ import submissionsRoutes from './routes/submissionsRoutes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+function resolveCorsOrigin() {
+  const raw = process.env.CLIENT_ORIGIN?.trim();
+  if (!raw) return true;
+  const origins = raw
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return origins.length === 1 ? origins[0] : origins;
+}
+
 export function createApp() {
   const app = express();
 
   app.use(helmet({ contentSecurityPolicy: false }));
   app.use(
     cors({
-      origin: process.env.CLIENT_ORIGIN || true,
+      origin: resolveCorsOrigin(),
     })
   );
   app.use(express.json({ limit: '1mb' }));
@@ -26,7 +36,7 @@ export function createApp() {
     res.json({
       status: 'ok',
       service: 'Guru Aadnya Charitable Trust API',
-      database: isMongoReady() ? 'mongodb' : 'local-fallback',
+      database: isMongoReady() ? 'mongodb' : 'fallback-store',
     });
   });
 
@@ -34,14 +44,16 @@ export function createApp() {
   app.use('/api/stories', storiesRoutes);
   app.use('/api', submissionsRoutes);
 
-  // Serve built React application in production when client/dist exists
-  const clientDist = path.resolve(__dirname, '../../client/dist');
-  if (fs.existsSync(clientDist)) {
-    app.use(express.static(clientDist));
-    app.get('*', (req, res, next) => {
-      if (req.path.startsWith('/api')) return next();
-      return res.sendFile(path.join(clientDist, 'index.html'));
-    });
+  // Serve built React application directly only outside Vercel serverless (Vercel CDN handles static files)
+  if (!process.env.VERCEL) {
+    const clientDist = path.resolve(__dirname, '../../client/dist');
+    if (fs.existsSync(clientDist)) {
+      app.use(express.static(clientDist));
+      app.get('*', (req, res, next) => {
+        if (req.path.startsWith('/api')) return next();
+        return res.sendFile(path.join(clientDist, 'index.html'));
+      });
+    }
   }
 
   app.use((err, _req, res, _next) => {
