@@ -25,14 +25,14 @@ export function Footer() {
               <div>
                 <h3 style={{ marginBottom: 0, fontSize: '1.5rem' }}>Guru Aadnya</h3>
                 <span className="eyebrow eyebrow-light no-line" style={{ marginBottom: 0 }}>
-                  Charitable Trust · DOG&apos;G &amp; HumBha
+                  Charitable Trust · Pune
                 </span>
               </div>
             </div>
             <p style={{ fontSize: '0.92rem', maxWidth: '38ch' }}>
-              Mother organisation uniting DOG&apos;G (Door Open for Goodwork, GuruAadnya) and
-              HumBha (Hum Bhartiya) in animal rescue, veterinary rehabilitation, daily feeding,
-              and civic compassion.
+              When no one stops for a wounded soul on the roadside, Guru Aadnya chooses to stay.
+              Every meal served, every wound dressed, and every gentle touch is a promise that
+              no life will suffer unseen.
             </p>
             <div className="social-row">
 

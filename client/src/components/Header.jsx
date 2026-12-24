@@ -53,7 +53,7 @@ export function Header() {
         <div className="wrap">
           <span className="utility-bar-left">
             <span className="utility-dot" aria-hidden="true" />
-            Guru Aadnya Charitable Trust · Mother Institution of DOG&apos;G &amp; HumBha
+            Guru Aadnya Charitable Trust · Voices for the Voiceless · Compassion in Action
           </span>
           <span>
             Injured Animal?{' '}

@@ -20,7 +20,7 @@ const ABOUT_SLIDES = [
   {
     src: CURATED_PHOTOS.rescueOps.src,
     caption: CURATED_PHOTOS.rescueOps.caption,
-    tag: "DOG'G Rescue",
+    tag: 'Street Rescue',
   },
   {
     src: CURATED_PHOTOS.surgeryCare.src,

@@ -3,6 +3,8 @@ import { api } from '../api/client.js';
 
 const FALLBACK_TRUST = {
   name: 'Guru Aadnya Charitable Trust',
+  subtitle:
+    'A sanctuary of compassion where injured, starving, and abandoned animals find emergency rescue, healing care, daily nourishment, and a place to belong.',
   contact: {
     phone: '+91 91305 96695',
     whatsapp: '919130596695',
@@ -22,9 +24,9 @@ const FALLBACK_TRUST = {
       detail:
         'When all shops, hotels, and tapris suddenly closed for 3 continuous days, we realised the meaning of hunger and fed 1,000+ street dogs continuously for 2.5 years.',
     },
-    { period: 'Phase I', detail: 'Guru Aadnya Charitable Trust formally established.' },
-    { period: 'Phase II', detail: "DOG'G (Door Open for Goodwork, GuruAadnya) commenced rescue and medical outreach." },
-    { period: 'Phase III', detail: 'HumBha (Hum Bhartiya) launched to organise neighbourhood stewardship.' },
+    { period: 'Phase I', detail: 'Guru Aadnya Charitable Trust formally established as a refuge for street animals.' },
+    { period: 'Phase II', detail: 'Emergency street rescue, trauma treatment, and veterinary rehabilitation wards opened.' },
+    { period: 'Phase III', detail: 'Community vaccination, sterilisation, and neighbourhood kindness drives launched.' },
     { period: 'Phase IV', detail: 'Dedicated sanctuary, special-needs ward, and Gaushala expansion.' },
   ],
   team: [
@@ -37,12 +39,29 @@ const FALLBACK_TRUST = {
   ],
 };
 
+function hasDisclosedInitiativeText(value = '') {
+  return /dog['’]?g|humbha|goodwork|bhartiya/i.test(String(value));
+}
+
 function mergeTrustData(apiData) {
   if (!apiData) return FALLBACK_TRUST;
   const apiContact = apiData.contact || {};
+  const apiSubtitle = apiData.subtitle && !hasDisclosedInitiativeText(apiData.subtitle)
+    ? apiData.subtitle
+    : FALLBACK_TRUST.subtitle;
+  const apiMilestones = Array.isArray(apiData.milestones) && apiData.milestones.length
+    ? apiData.milestones.map((m, idx) =>
+        hasDisclosedInitiativeText(m?.detail) && FALLBACK_TRUST.milestones[idx]
+          ? FALLBACK_TRUST.milestones[idx]
+          : m
+      )
+    : FALLBACK_TRUST.milestones;
   return {
     ...FALLBACK_TRUST,
     ...apiData,
+    subtitle: apiSubtitle,
+    initiatives: [],
+    milestones: apiMilestones,
     contact: {
       phone: apiContact.phone || FALLBACK_TRUST.contact.phone,
       whatsapp: apiContact.whatsapp || FALLBACK_TRUST.contact.whatsapp,

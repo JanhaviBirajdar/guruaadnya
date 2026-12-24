@@ -68,7 +68,6 @@ export function HomePage() {
   ];
   const hasPlaceholderStats = stats.some((s) => !s.value || s.value === '—');
 
-  const initiatives = trust?.initiatives || [];
   const bank = trust?.bank || {};
   const contact = trust?.contact || {};
   const socials = trust?.socials || {};
@@ -83,7 +82,7 @@ export function HomePage() {
     <div>
       <SeoHead
         title="Every Life Deserves Love, Care & Protection"
-        description="Guru Aadnya Charitable Trust (DOG'G & HumBha) — animal rescue, medical care, feeding drives, vaccination awareness, adoption, and compassionate stewardship."
+        description="Guru Aadnya Charitable Trust — a haven of mercy for injured, hungry, and abandoned street animals through rescue, veterinary care, daily feeding, and lifelong sanctuary."
       />
 
       {/* SECTION 1: Full-Width Hero */}
@@ -94,58 +93,47 @@ export function HomePage() {
           className="hero-bg-media"
         />
         <div className="hero-overlay" aria-hidden="true" />
+        <div className="hero-glow" aria-hidden="true" />
         <div className="hero-content">
           <div className="wrap">
             <div className="hero-copy">
               <span className="hero-badge hero-animate">
-                <PawIcon size={14} /> Guru Aadnya Charitable Trust · DOG&apos;G &amp; HumBha
+                <span className="hero-badge-dot" aria-hidden="true" />
+                <PawIcon size={14} /> Guru Aadnya Charitable Trust · Compassion Without Conditions
               </span>
               <h1 className="hero-animate hero-animate-delay-1">
-                Every Life Deserves Love, Care &amp; Protection.
+                Every Life Deserves{' '}
+                <span className="hero-title-accent">Love, Care &amp; Protection.</span>
               </h1>
               <p className="lead hero-animate hero-animate-delay-2">
-                Together, we can create a safer and kinder world for animals. Every small act
-                of kindness can save a life.
+                On quiet streets where no one hears their pain, we arrive with open hands and warm
+                hearts. Because every scared, hungry, or wounded soul deserves someone who refuses
+                to walk away.
               </p>
-              <p className="hero-whisper hero-animate hero-animate-delay-2">
+              <blockquote className="hero-whisper hero-animate hero-animate-delay-2">
                 &ldquo;Animals cannot ask for help in words, but we can hear their silence.&rdquo;
-              </p>
+              </blockquote>
               <div className="btn-row hero-animate hero-animate-delay-3">
-                <Link className="btn btn-accent" to="/donate">
+                <Link className="btn btn-accent hero-cta-primary" to="/donate">
                   <HeartHandIcon size={18} /> Support Our Mission
                 </Link>
                 <Link className="btn btn-light-outline" to="/volunteer">
                   <UsersIcon size={18} /> Become a Volunteer
                 </Link>
+                <Link className="btn btn-ghost-gold" to="/report">
+                  <AmbulanceIcon size={18} /> Report Injured Animal
+                </Link>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: Impact Statistics */}
-      <section className="stats-section" aria-label="Impact Statistics">
-        <div className="wrap">
-          <div className="stats-card">
-            <div className="ledger-grid">
-              {stats.map((item, idx) => {
-                const Icon = STAT_ICONS[idx % STAT_ICONS.length];
-                return (
-                  <div className="ledger-cell" key={item.key}>
-                    <span className="ledger-icon" aria-hidden="true">
-                      <Icon size={19} />
-                    </span>
-                    <AnimatedStat value={item.value || '—'} />
-                    <span className="ledger-label">{item.label}</span>
+              {/** 
+              <div className="hero-trust-row hero-animate hero-animate-delay-3">
+                {stats.slice(0, 3).map((item) => (
+                  <div className="hero-trust-pill" key={item.key}>
+                    <strong>{item.value || '—'}</strong>
+                    <span>{item.label}</span>
                   </div>
-                );
-              })}
+                ))}
+              </div>**/}
             </div>
-            {hasPlaceholderStats && (
-              <p className="stats-note">
-                Verified NGO impact figures are editable by the trust administrator and are never estimated.
-              </p>
-            )}
           </div>
         </div>
       </section>
@@ -162,7 +150,7 @@ export function HomePage() {
                 <h2>Compassion in Action. Hope in Every Life.</h2>
                 <p className="lead">
                   {trust?.subtitle ||
-                    "A registered charitable trust stewarding animal rescue, veterinary rehabilitation, sanctuary care, and civic compassion through DOG'G and HumBha."}
+                    'Born from the pain of watching silent streets go hungry, Guru Aadnya Charitable Trust stands as a promise of shelter, healing, and unconditional love for animals who have no one else.'}
                 </p>
                 <p className="muted">
                   {trust?.founder?.note ||
@@ -180,11 +168,10 @@ export function HomePage() {
                     </div>
                   ))}
                   <div className="value-mini">
-                    <h4>Our Initiatives</h4>
+                    <h4>Our Promise</h4>
                     <p>
-                      {initiatives.length
-                        ? initiatives.map((i) => `${i.name} (${i.fullName})`).join(' · ')
-                        : "DOG'G (Door Open for Goodwork, GuruAadnya) · HumBha (Hum Bhartiya)"}
+                      No injured animal left waiting on cold pavement, no hungry bowl left empty,
+                      and every elderly or special-needs soul cherished with dignity for life.
                     </p>
                   </div>
                 </div>
@@ -249,7 +236,7 @@ export function HomePage() {
             <blockquote>
               &ldquo;Animals cannot ask for help in words, but we can hear their silence.&rdquo;
             </blockquote>
-            <cite>Guru Aadnya Charitable Trust · DOG&apos;G &amp; HumBha</cite>
+            <cite>Guru Aadnya Charitable Trust · Listening to Every Silent Heartbeat</cite>
           </Reveal>
         </div>
       </section>
@@ -352,6 +339,33 @@ export function HomePage() {
                 </span>
               </button>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: Impact Statistics */}
+      <section className="stats-section" aria-label="Impact Statistics">
+        <div className="wrap">
+          <div className="stats-card">
+            <div className="ledger-grid">
+              {stats.map((item, idx) => {
+                const Icon = STAT_ICONS[idx % STAT_ICONS.length];
+                return (
+                  <div className="ledger-cell" key={item.key}>
+                    <span className="ledger-icon" aria-hidden="true">
+                      <Icon size={19} />
+                    </span>
+                    <AnimatedStat value={item.value || '—'} />
+                    <span className="ledger-label">{item.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+            {hasPlaceholderStats && (
+              <p className="stats-note">
+                Verified NGO impact figures are editable by the trust administrator and are never estimated.
+              </p>
+            )}
           </div>
         </div>
       </section>

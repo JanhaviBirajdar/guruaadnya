@@ -41,7 +41,7 @@ export const CORE_PILLARS = [
     title: 'Community & Coexistence',
     image: CURATED_PHOTOS.communityOutreach.src,
     summary:
-      'School seminars, civic workshops, and neighbourhood stewardship led through HumBha.',
+      'Inspiring empathy through school talks, neighbourhood kindness drives, and compassionate coexistence led by Guru Aadnya.',
   },
 ];
 
@@ -155,7 +155,7 @@ export const ACTIVITY_CARDS = [
     title: 'Community Awareness',
     image: CURATED_PHOTOS.communityOutreach.src,
     summary:
-      'School seminars, civic workshops, and neighbourhood stewardship led through HumBha.',
+      'Inspiring empathy through school talks, neighbourhood kindness drives, and compassionate coexistence led by Guru Aadnya.',
     to: '/about#initiatives',
   },
 ];

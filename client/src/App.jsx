@@ -57,7 +57,7 @@ export function App() {
           </Routes>
         </main>
         <Footer />
-        <WhatsAppFloat />
+        {/* <WhatsAppFloat /> */}
       </BrowserRouter>
     </TrustProvider>
   );

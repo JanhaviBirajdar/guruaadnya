@@ -3,23 +3,8 @@ export const DEFAULT_TRUST_DATA = {
   name: 'Guru Aadnya Charitable Trust',
   tagline: 'Every street animal deserves a way home.',
   subtitle:
-    'A registered charitable trust stewarding animal rescue, veterinary rehabilitation, sanctuary care, and civic compassion through DOG’G and HumBha.',
-  initiatives: [
-    {
-      code: 'DOGG',
-      name: "DOG'G",
-      fullName: 'Door Open for Goodwork, GuruAadnya',
-      summary:
-        'An open door for animals in distress and for citizens who wish to aid them—encompassing emergency rescue, clinical treatment, daily feeding, and vetted rehoming.',
-    },
-    {
-      code: 'HUMBHA',
-      name: 'HumBha',
-      fullName: 'Hum Bhartiya',
-      summary:
-        'A civic initiative uniting neighbourhoods around shared stewardship, humane coexistence, and dignified community responsibility.',
-    },
-  ],
+    'A sanctuary of compassion where injured, starving, and abandoned animals find emergency rescue, healing care, daily nourishment, and a place to belong.',
+  initiatives: [],
   stats: [
     { key: 'operated', label: 'Animals Operated', value: '—' },
     { key: 'treated', label: 'Animals Treated', value: '—' },
@@ -83,9 +68,9 @@ export const DEFAULT_TRUST_DATA = {
       detail:
         'When all shops, hotels, and tapris suddenly closed for 3 continuous days, we realised the meaning of hunger and fed 1,000+ street dogs continuously for 2.5 years.',
     },
-    { period: 'Phase I', detail: 'Guru Aadnya Charitable Trust formally established.' },
-    { period: 'Phase II', detail: "DOG'G (Door Open for Goodwork, GuruAadnya) commenced rescue and medical outreach." },
-    { period: 'Phase III', detail: 'HumBha (Hum Bhartiya) launched to organise neighbourhood stewardship.' },
+    { period: 'Phase I', detail: 'Guru Aadnya Charitable Trust formally established as a refuge for street animals.' },
+    { period: 'Phase II', detail: 'Emergency street rescue, trauma treatment, and veterinary rehabilitation wards opened.' },
+    { period: 'Phase III', detail: 'Community vaccination, sterilisation, and neighbourhood kindness drives launched.' },
     { period: 'Phase IV', detail: 'Dedicated sanctuary, special-needs ward, and Gaushala expansion.' },
   ],
   team: [
