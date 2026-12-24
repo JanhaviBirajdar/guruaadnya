@@ -29,7 +29,7 @@ import {
   YouTubeIcon,
 } from '../components/Icons.jsx';
 import { ACTIVITY_CARDS, DEFAULT_STORIES, VALUES_CHARTER } from '../data/programContent.js';
-import { CURATED_PHOTOS, FIELD_GALLERY, STORY_PHOTOS } from '../data/mediaAssets.js';
+import { CURATED_PHOTOS, FIELD_GALLERY, STORY_PHOTOS, img } from '../data/mediaAssets.js';
 
 const STAT_ICONS = [StethoscopeIcon, PawIcon, BowlIcon, UsersIcon];
 
@@ -237,6 +237,83 @@ export function HomePage() {
               &ldquo;Animals cannot ask for help in words, but we can hear their silence.&rdquo;
             </blockquote>
             <cite>Guru Aadnya Charitable Trust · Listening to Every Silent Heartbeat</cite>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Understanding Animal Hunger */}
+      <section className="band band-alt" id="hunger">
+        <div className="wrap">
+          <Reveal>
+            <SectionHeader
+              eyebrow="Why We Feed"
+              title="Hunger Speaks Without Words."
+              lead="Hunger is not an ache reserved for humans alone—every street dog and cow feels that exact same emptiness."
+            />
+          </Reveal>
+
+          <Reveal delay={80}>
+            <div className="hunger-layout">
+              <div className="hunger-essay">
+                <p className="hunger-lead">
+                  Think of how our own body feels after just a few hours without food—the hollow
+                  ache in the stomach, the tiredness behind our eyes, the quiet restlessness when
+                  a meal is delayed. Hunger is not something only humans feel. Dogs walking lonely
+                  lanes and cows standing beside barren roadsides feel that exact same pain, the
+                  same weakness, and the same longing for comfort.
+                </p>
+                <p>
+                  When we are hungry, we can speak, knock on a door, or buy a meal. Animals
+                  cannot. A hungry dog waits silently near a closed shutter hoping someone notices
+                  him; a cow searches through dust for a single mouthful of green fodder. What we
+                  feel inside when our stomach is empty, they feel with the very same intensity—only
+                  without a voice to ask for help.
+                </p>
+                <p>
+                  At Guru Aadnya Charitable Trust, every warm meal and bundle of fresh fodder is
+                  our answer to that silent pain—a promise that a dog or cow does not have to
+                  sleep hungry in a world full of plenty.
+                </p>
+                <div className="btn-row" style={{ marginTop: '24px' }}>
+                  <Link className="btn btn-accent" to="/feeding-drives">
+                    Our Feeding Drives <ArrowRightIcon />
+                  </Link>
+                  <Link className="btn btn-outline" to="/donate">
+                    <BowlIcon size={18} /> Sponsor a Meal
+                  </Link>
+                </div>
+              </div>
+
+              <div className="hunger-collage" aria-label="Emotional photographs of rescued dogs">
+                <figure className="hunger-photo hunger-photo-main">
+                  <img
+                    src={CURATED_PHOTOS.feedingDrives.src}
+                    alt="Rescued puppy sitting tenderly beside a bowl of food at Guru Aadnya"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>A full bowl brings relief words could never express.</figcaption>
+                </figure>
+                <figure className="hunger-photo">
+                  <img
+                    src={CURATED_PHOTOS.specialNeeds.src}
+                    alt="Young rescued dog looking up with trusting eyes while companions rest behind"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>Safe, fed, and resting without fear.</figcaption>
+                </figure>
+                <figure className="hunger-photo">
+                  <img
+                    src={img('d (23).jpeg')}
+                    alt="Rescued dog resting safely in a caretaker's arms"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>Warmth, reassurance, and gentle hands.</figcaption>
+                </figure>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>

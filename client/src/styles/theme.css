@@ -1101,6 +1101,108 @@ p {
   color: var(--accent);
 }
 
+/* ---------- Hunger Awareness Section ---------- */
+.hunger-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 3.5vw, 52px);
+  align-items: center;
+}
+
+.hunger-essay {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3vw, 38px);
+  box-shadow: var(--shadow-md);
+}
+
+.hunger-essay p {
+  font-family: var(--font-editorial);
+  font-size: 1.08rem;
+  line-height: 1.76;
+  color: var(--ink);
+  max-width: none;
+}
+
+.hunger-essay p.hunger-lead {
+  font-size: 1.16rem;
+  color: var(--forest-deep);
+  font-weight: 500;
+}
+
+.hunger-essay p:last-of-type {
+  margin-bottom: 0;
+}
+
+.hunger-collage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.hunger-photo {
+  margin: 0;
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--forest-deep);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--rule);
+}
+
+.hunger-photo-main {
+  grid-column: 1 / -1;
+}
+
+.hunger-photo img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+  transition: transform 450ms var(--ease);
+}
+
+.hunger-photo-main img {
+  height: 270px;
+  object-position: center 45%;
+}
+
+.hunger-photo:hover img {
+  transform: scale(1.03);
+}
+
+.hunger-photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 16px 12px;
+  background: linear-gradient(180deg, transparent 0%, rgba(16, 38, 27, 0.88) 100%);
+  color: var(--on-dark);
+  font-family: var(--font-editorial);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 960px) {
+  .hunger-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .hunger-collage {
+    grid-template-columns: 1fr;
+  }
+  .hunger-photo img,
+  .hunger-photo-main img {
+    height: 230px;
+  }
+}
+
 /* ---------- Grids & Cards ---------- */
 .grid-2 {
   display: grid;
