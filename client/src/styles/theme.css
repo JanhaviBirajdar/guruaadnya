@@ -152,7 +152,7 @@ p {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding-inline: 12px;
+  padding-inline: clamp(20px, 3vw, 40px);
 }
 
 .eyebrow {
@@ -990,26 +990,39 @@ p {
 }
 
 .section-header {
-  margin-bottom: 38px;
+  margin-bottom: 44px;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.section-header.centered {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  gap: 18px;
 }
 
+.section-header .eyebrow {
+  justify-content: center;
+  font-size: 0.86rem;
+}
+
+.section-header .eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.section-header h2 {
+  font-size: clamp(2.45rem, 4.4vw, 3.65rem);
+  line-height: 1.12;
+}
+
+.section-header p.lead,
 .section-header.centered .lead {
   margin-inline: auto;
-}
-
-.section-header p.lead {
   margin-bottom: 0;
+  font-size: clamp(1.12rem, 1.65vw, 1.32rem);
+  max-width: 64ch;
 }
 
 /* ---------- Page Banner ---------- */
