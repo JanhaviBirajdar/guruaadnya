@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTrust } from '../context/TrustContext.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 import { CrestMark } from './CrestMark.jsx';
 import { ChevronDownIcon } from './Icons.jsx';
 
@@ -13,6 +14,7 @@ const ACTIVITY_LINKS = [
 
 export function Header() {
   const { trust } = useTrust();
+  const { isMarathi, toggleLang } = useLanguage();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -80,21 +82,6 @@ export function Header() {
             </div>
           </Link>
 
-          <button
-            type="button"
-            className="nav-toggle"
-            aria-expanded={menuOpen}
-            aria-controls="primary-navigation"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            <span className="hamburger-lines" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
-          </button>
-
           <nav
             id="primary-navigation"
             className={`primary-nav ${menuOpen ? 'open' : ''}`}
@@ -137,6 +124,37 @@ export function Header() {
               Donate Now
             </NavLink>
           </nav>
+
+          <div className="header-actions">
+            <button
+              type="button"
+              className={`lang-toggle lang-toggle-header ${isMarathi ? 'is-marathi' : ''}`}
+              onClick={toggleLang}
+              data-no-translate="true"
+              aria-label={isMarathi ? 'Switch page language to English' : 'संपूर्ण पृष्ठ मराठीमध्ये भाषांतरित करा'}
+              title={isMarathi ? 'Switch to English' : 'मराठीमध्ये वाचा'}
+            >
+              <span className="lang-toggle-glyph" aria-hidden="true">
+                {isMarathi ? 'EN' : 'अ'}
+              </span>
+              <span>{isMarathi ? 'English' : 'मराठी'}</span>
+            </button>
+
+            <button
+              type="button"
+              className="nav-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="primary-navigation"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              <span className="hamburger-lines" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+            </button>
+          </div>
         </div>
       </header>
     </>
